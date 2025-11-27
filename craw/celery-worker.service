@@ -1,0 +1,32 @@
+[Unit]
+Description=Competitor Analysis Celery Worker
+After=network.target redis.service
+Wants=redis.service
+
+[Service]
+Type=simple
+User=speak
+Group=speak
+WorkingDirectory=/home/speak/craw/backend
+Environment="PATH=/home/speak/craw/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONPATH=/home/speak/craw/backend"
+EnvironmentFile=/home/speak/craw/backend/.env
+
+# Start command
+ExecStart=/home/speak/craw/venv/bin/celery -A scheduler.celery_app:app worker --loglevel=info --concurrency=2
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=celery-worker
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+==============================================================================
+                    部署文件清单 - speak.linapp.fun
+==============================================================================
+
+[配置文件]
+✓ /etc/nginx/sites-available/speak.linapp.fun       (完整 HTTPS 配置)
+✓ /etc/nginx/sites-enabled/speak.linapp.fun         (软链接)
+✓ nginx_config_temp.conf                             (完整配置备份)
+✓ nginx_config_http_only.conf                        (临时 HTTP 配置)
+
+[系统服务文件] (需要复制到 /etc/systemd/system/)
+✓ backend.service                                    (FastAPI 服务)
+✓ celery-worker.service                              (Celery Worker)
+✓ celery-beat.service                                (Celery Beat)
+
+[部署和管理脚本] (可执行)
+✓ deploy.sh                                          (自动化部署)
+✓ start_services.sh                                  (启动所有服务)
+✓ stop_services.sh                                   (停止所有服务)
+✓ restart_services.sh                                (重启所有服务)
+✓ check_status.sh                                    (检查系统状态)
+
+[文档]
+✓ README_DEPLOY.md                                   (完整部署文档 12K)
+✓ QUICKSTART.md                                      (快速启动指南 3K)
+✓ DEPLOYMENT_SUMMARY.md                              (部署完成报告 12K)
+✓ FILES_CHECKLIST.txt                                (本文件)
+
+==============================================================================
+                           快速启动命令
+==============================================================================
+
+[SSL 证书申请] (首次必须)
+  sudo cp nginx_config_http_only.conf /etc/nginx/sites-available/speak.linapp.fun
+  sudo nginx -t && sudo systemctl reload nginx
+  sudo certbot certonly --nginx -d speak.linapp.fun
+  sudo cp nginx_config_temp.conf /etc/nginx/sites-available/speak.linapp.fun
+  sudo nginx -t && sudo systemctl reload nginx
+
+[首次部署]
+  ./deploy.sh
+  ./start_services.sh
+
+[日常使用]
+  ./check_status.sh              # 检查状态
+  ./restart_services.sh          # 重启服务
+  ./deploy.sh                    # 更新部署
+
+[服务管理]
+  sudo systemctl status backend.service
+  sudo journalctl -u backend.service -f
+
+[访问地址]
+  https://speak.linapp.fun       # 网站
+  https://speak.linapp.fun/docs  # API 文档
+
+==============================================================================

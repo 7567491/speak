@@ -1,0 +1,60 @@
+# Sensitive files
+.bash_history
+.claude.json
+.claude.json.backup
+*.env
+.env.*
+
+# Config directories
+.cache/
+.config/
+.local/
+.npm/
+.claudecode/
+.claude/
+snap/
+
+# Shell configs
+.bashrc
+.bash_logout
+.profile
+.wget-hsts
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Testing and coverage
+.coverage
+.pytest_cache/
+htmlcov/
+*.cover
+.hypothesis/
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+*.db
+celerybeat-schedule
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+.env.production
+package-lock.json

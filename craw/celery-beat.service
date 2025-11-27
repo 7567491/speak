@@ -1,0 +1,32 @@
+[Unit]
+Description=Competitor Analysis Celery Beat Scheduler
+After=network.target redis.service celery-worker.service
+Wants=redis.service celery-worker.service
+
+[Service]
+Type=simple
+User=speak
+Group=speak
+WorkingDirectory=/home/speak/craw/backend
+Environment="PATH=/home/speak/craw/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONPATH=/home/speak/craw/backend"
+EnvironmentFile=/home/speak/craw/backend/.env
+
+# Start command
+ExecStart=/home/speak/craw/venv/bin/celery -A scheduler.celery_app:app beat --loglevel=info --pidfile=/tmp/celerybeat.pid
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=celery-beat
+
+[Install]
+WantedBy=multi-user.target
